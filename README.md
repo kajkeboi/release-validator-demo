@@ -6,3 +6,4 @@ Nothing here is real production code. CI runs the tests on every pull request.
 ## Support
 
 Questions: open an issue.
+Response time: 1 business day.
