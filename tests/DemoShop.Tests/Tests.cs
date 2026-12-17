@@ -38,3 +38,9 @@ public class TokenValidatorTests
     [Fact] public void Valid_before_expiry() => Assert.True(new TokenValidator(new FixedClock(Now)).IsValid(Now.AddMinutes(5)));
     [Fact] public void Invalid_well_after_expiry() => Assert.False(new TokenValidator(new FixedClock(Now)).IsValid(Now.AddMinutes(-10)));
 }
+
+public class SignatureTests
+{
+    [Fact] public void Signature_names_the_team() => Assert.Equal("Kind regards, the Payments team", MessageFormatter.Signature(" Payments "));
+    [Fact] public void Signature_without_team() => Assert.Equal("Kind regards", MessageFormatter.Signature(""));
+}
