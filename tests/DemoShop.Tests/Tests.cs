@@ -38,3 +38,12 @@ public class TokenValidatorTests
     [Fact] public void Valid_before_expiry() => Assert.True(new TokenValidator(new FixedClock(Now)).IsValid(Now.AddMinutes(5)));
     [Fact] public void Invalid_well_after_expiry() => Assert.False(new TokenValidator(new FixedClock(Now)).IsValid(Now.AddMinutes(-10)));
 }
+
+public class RefreshTests
+{
+    static readonly DateTimeOffset Now = new(2026, 12, 17, 12, 0, 0, TimeSpan.Zero);
+
+    [Fact]
+    public void Recently_expired_token_can_be_refreshed() =>
+        Assert.True(new TokenValidator(new FixedClock(Now)).CanRefresh(Now.AddHours(-2), Now.AddMinutes(-30)));
+}
